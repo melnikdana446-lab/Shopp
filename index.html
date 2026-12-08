@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Контур — магазин техники</title>
+<meta name="claude:search" content="Демо-сайт магазина техники «Контур»: каталог телефонов, планшетов, ноутбуков, наушников и умных часов с характеристиками, ценами и корзиной. Тёмный стильный дизайн с анимациями, похож на витрины интернет-магазинов электроники. Данные вымышленные.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F2EE;--ink:#0E0F13;--muted:#62666F;--card:#FFFFFF;--line:#E2E0D9;--accent:#FF5A36;--accent-ink:#FFFFFF;--hd:Unbounded,"Arial Black",sans-serif;--bd:"Golos Text",system-ui,sans-serif;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A0B0F;--ink:#F4F3EF;--muted:#9EA2AD;--card:#14161C;--line:#242730;--accent:#FF7A59;--accent-ink:#0A0B0F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0A0B0F;--ink:#F4F3EF;--muted:#9EA2AD;--card:#14161C;--line:#242730;--accent:#FF7A59;--accent-ink:#0A0B0F;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--bd);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:40}
+h1,h2,h3{font-family:var(--hd);margin:0;font-weight:700;line-height:1.08;letter-spacing:-.03em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.bar{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:3px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;z-index:45}
+.hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.hd.s{border-color:var(--line)}
+.hd .wrap{display:flex;justify-content:space-between;align-items:center;height:68px;transition:height .3s}
+.hd.s .wrap{height:58px}
+.logo{font:700 22px var(--hd);text-decoration:none;letter-spacing:-.05em}
+.logo i{color:var(--accent);font-style:normal}
+nav{display:flex;align-items:center;gap:22px}
+nav a{font-weight:500;text-decoration:none;color:var(--muted);transition:color .2s}
+nav a:hover{color:var(--ink)}
+nav a.cartlink{background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:99px;font-weight:600}
+nav a.cartlink b{display:inline-block;background:var(--accent);color:var(--accent-ink);border-radius:99px;min-width:24px;text-align:center;padding:0 7px;margin-left:8px;font-size:14px}
+@media(max-width:560px){nav a.hide{display:none}}
+.hero{display:grid;gap:36px;grid-template-columns:1.05fr .95fr;align-items:center;padding:36px 0 56px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--muted);margin-bottom:22px}
+.hero h1{font-size:clamp(32px,5.6vw,68px);overflow-wrap:anywhere}
+.hero h1 span{color:var(--accent)}
+.hero p{max-width:38ch;color:var(--muted);font-size:19px;margin:22px 0 30px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);border-radius:99px;padding:14px 28px;font:600 16px var(--bd);text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 26px -10px var(--accent)}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:none;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{box-shadow:none;border-color:var(--ink)}
+.stage{position:relative;border-radius:40px;background:var(--card);border:1px solid var(--line);aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
+.glow{position:absolute;width:62%;aspect-ratio:1;border-radius:50%;background:var(--glow,#888);filter:blur(64px);opacity:.5;transition:background-color .9s;animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.2);opacity:.7}}
+.slot{position:relative;width:58%;margin-bottom:24%}
+.art{animation:enter .8s cubic-bezier(.2,.8,.2,1) both,float 6s ease-in-out .8s infinite}
+.art svg,.thumb svg,.pic svg,.fly svg{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 18px rgba(0,0,0,.28))}
+@keyframes enter{from{opacity:0;transform:translateY(40px) scale(.8) rotate(-8deg)}}
+@keyframes float{50%{transform:translateY(-14px) rotate(1.5deg)}}
+.cap{position:absolute;left:18px;right:18px;bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:22px;padding:10px 10px 10px 18px}
+.cap b{display:block;font:700 16px var(--hd);letter-spacing:-.03em}
+.cap span{color:var(--muted);font-size:14px}
+.cap .btn{padding:10px 18px;font-size:14px}
+.dots{position:absolute;top:18px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+.dots button{width:9px;height:9px;border-radius:99px;border:0;background:var(--line);cursor:pointer;padding:0;transition:width .3s,background .3s}
+.dots button[aria-current="true"]{width:28px;background:var(--accent)}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;white-space:nowrap;font:500 18px var(--hd);letter-spacing:-.03em}
+.marq div{display:inline-block;animation:slide 32s linear infinite}
+.marq em{font-style:normal;color:var(--accent);margin:0 22px}
+@keyframes slide{to{transform:translateX(-50%)}}
+.stats{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));padding:60px 0 20px}
+.stat b{display:block;font:700 clamp(32px,5vw,52px) var(--hd);letter-spacing:-.04em}
+.stat span{color:var(--muted)}
+section{padding:50px 0}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px;margin-bottom:28px}
+h2{font-size:clamp(28px,4.6vw,48px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px var(--bd);padding:10px 18px;border-radius:99px;cursor:pointer;transition:transform .15s,background .2s,color .2s}
+.chips button:hover{transform:translateY(-2px)}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:14px 14px 20px;display:flex;flex-direction:column;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out,border-color .3s,box-shadow .3s}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(280px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--accent) 16%,transparent),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{border-color:color-mix(in srgb,var(--accent) 60%,var(--line));box-shadow:0 24px 50px -26px var(--accent)}
+.card:hover::after{opacity:1}
+.pic{border-radius:20px;aspect-ratio:1.1;display:grid;place-items:center;margin-bottom:16px;overflow:hidden;background:radial-gradient(circle at 50% 62%,color-mix(in srgb,var(--c) 40%,transparent),transparent 70%),var(--bg)}
+.pic svg{width:62%}.pic img{width:100%;height:100%;object-fit:contain;padding:8%}
+.pic svg,.pic img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover .pic svg,.card:hover .pic img{transform:scale(1.1) rotate(-3deg)}
+.card small{color:var(--muted);font-size:14px}
+.card h3{font-size:20px;margin:2px 0 8px}
+.card p{margin:0 0 12px;color:var(--muted);font-size:15px}
+.specs{list-style:none;margin:0 0 16px;padding:12px 0 0;border-top:1px solid var(--line);font-size:14px;flex:1}
+.specs li{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.specs span{color:var(--muted)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.price{font:700 19px var(--hd);letter-spacing:-.03em;white-space:nowrap}
+.add{background:var(--ink);color:var(--bg);border:0;border-radius:99px;padding:11px 18px;font:600 14px var(--bd);cursor:pointer;transition:transform .15s,background .2s,color .2s}
+.add:hover{background:var(--accent);color:var(--accent-ink)}
+.add:active{transform:scale(.94)}
+.add.done{background:var(--accent);color:var(--accent-ink)}
+.facts{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px;transition:transform .3s,border-color .3s}
+.fact:hover{transform:translateY(-6px);border-color:var(--accent)}
+.fact h3{font-size:20px;margin-bottom:10px}
+.fact p{margin:0;color:var(--muted)}
+.info{display:grid;gap:30px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.info dl{margin:0}.info dt{font-weight:600}.info dd{margin:0 0 14px;color:var(--muted)}
+footer{padding:30px 0 70px;font-size:14px;color:var(--muted)}
+.cartgrid{display:grid;gap:20px;grid-template-columns:1.5fr 1fr;align-items:start}
+@media(max-width:820px){.cartgrid{grid-template-columns:1fr}}
+.lines,.sum{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:8px 22px}
+.sum{padding:24px;position:sticky;top:90px}
+.line{display:grid;grid-template-columns:78px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+.line:last-child{border-bottom:0}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+.thumb{width:78px;height:78px;border-radius:16px;display:grid;place-items:center;overflow:hidden;background:var(--bg)}
+.thumb svg{width:80%;filter:none}.thumb img{width:100%;height:100%;object-fit:contain;padding:8%}
+.line h3{font-size:16px}
+.line .each{color:var(--muted);font-size:14px}
+.qty{display:inline-flex;align-items:center;gap:10px;margin-top:8px}
+.qty button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font:500 18px/1 var(--bd);cursor:pointer;transition:transform .15s,border-color .2s}
+.qty button:hover{border-color:var(--ink)}.qty button:active{transform:scale(.85)}
+.rm{border:0!important;width:auto!important;color:var(--muted)!important;text-decoration:underline;font-size:14px!important}
+.line .sub{font:700 16px var(--hd);letter-spacing:-.03em;white-space:nowrap}
+.total{display:flex;justify-content:space-between;font:700 20px var(--hd);letter-spacing:-.03em;margin:0 0 18px}
+.sum label{display:block;font-size:14px;color:var(--muted);margin:12px 0 6px}
+.sum input{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:400 16px var(--bd)}
+.sum .btn{width:100%;margin-top:18px}
+.empty{padding:50px 0;text-align:center;animation:rise .5s both}
+.empty p{color:var(--muted);margin:10px 0 22px}
+.note{margin-top:12px;font-weight:600;color:var(--accent)}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+main:not([hidden]){animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}}
+nav a.cartlink b.pop{animation:pop .45s}
+@keyframes pop{40%{transform:scale(1.6)}}
+.fly{position:fixed;width:64px;z-index:60;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,160%);background:var(--ink);color:var(--bg);padding:12px 12px 12px 20px;border-radius:99px;display:flex;gap:14px;align-items:center;z-index:50;transition:transform .45s cubic-bezier(.2,.8,.2,1);max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0)}
+.toast a{background:var(--accent);color:var(--accent-ink);padding:8px 16px;border-radius:99px;font-weight:600;text-decoration:none;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<header class="hd" id="hd"><div class="wrap">
+  <a class="logo" href="#top">контур<i>.</i></a>
+  <nav><a class="hide" href="#catalog">Каталог</a><a class="hide" href="#contacts">Контакты</a><a class="cartlink" href="#cart">Корзина<b id="count">0</b></a></nav>
+</div></header>
+
+<div class="wrap">
+  <main id="shop">
+    <div class="hero" id="top">
+      <div>
+        <span class="tag">Магазин техники · гарантия 12 месяцев</span>
+        <h1>Техника, которую хочется <span>взять в руки</span></h1>
+        <p>Телефоны, планшеты, ноутбуки, наушники и часы. Привезём завтра или отдадим в магазине сегодня.</p>
+        <div class="btns"><a class="btn" href="#catalog">Смотреть каталог</a><a class="btn ghost" href="#why">Почему мы</a></div>
+      </div>
+      <div class="stage" id="stage">
+        <div class="glow"></div><div class="dots" id="dots"></div>
+        <div class="slot" id="slot"></div>
+        <div class="cap"><div><b id="hname"></b><span id="hprice"></span></div><button class="btn" id="hadd">В корзину</button></div>
+      </div>
+    </div>
+  </main>
+</div>
+<div class="marq" aria-hidden="true"><div id="marq"></div></div>
+
+<div class="wrap">
+  <main id="shop2">
+    <div class="stats">
+      <div class="stat reveal"><b data-n="8" data-s=" лет">0</b><span>работаем с техникой</span></div>
+      <div class="stat reveal"><b data-n="12000" data-s="+">0</b><span>довольных покупателей</span></div>
+      <div class="stat reveal"><b data-n="24" data-s=" ч">0</b><span>до доставки по городу</span></div>
+      <div class="stat reveal"><b data-n="12" data-s=" мес.">0</b><span>гарантия на всё</span></div>
+    </div>
+    <section id="catalog">
+      <div class="top"><h2>Каталог</h2><div class="chips" id="chips" role="group" aria-label="Категория"></div></div>
+      <div class="grid" id="grid"></div>
+    </section>
+    <section id="why">
+      <div class="facts">
+        <div class="fact"><h3>Гарантия 12 месяцев</h3><p>Если что-то сломалось не по вашей вине, заменим или починим бесплатно.</p></div>
+        <div class="fact"><h3>Доставка за день</h3><p>При заказе до 18:00 привезём на следующий день. В пределах города бесплатно.</p></div>
+        <div class="fact"><h3>Рассрочка без переплат</h3><p>Разделите платёж на несколько месяцев, без скрытых процентов.</p></div>
+      </div>
+    </section>
+    <section id="contacts">
+      <div class="info reveal">
+        <h2>Заходите<br>в магазин</h2>
+        <dl><dt>Адрес</dt><dd>пр. Ленина, 25 (демо-адрес)</dd><dt>Часы работы</dt><dd>Ежедневно с 10:00 до 21:00</dd><dt>Телефон</dt><dd><a href="tel:+996550190314">+996 550 190 314</a></dd></dl>
+      </div>
+    </section>
+  </main>
+
+  <main id="cartview" hidden>
+    <section>
+      <div class="top"><h2>Корзина</h2><a class="btn ghost" href="#catalog">Продолжить покупки</a></div>
+      <div id="cartbody"></div>
+    </section>
+  </main>
+  <footer>Демо-сайт. Адрес и цифры вымышленные, цены ориентировочные. Названия брендов принадлежат их владельцам.</footer>
+</div>
+<div class="toast" id="toast" role="status"><span id="ttext"></span><a href="#cart">Открыть</a></div>
+
+<script>
+var cats=["Все","Apple","Tecno","Realme","Телефоны","Планшеты","Ноутбуки","Наушники","Часы"];
+var items=[
+ {n:"Lumo S5",slug:"lumo-s5",c:"Телефоны",t:"phone",a:"#6A7BFF",b:"#1B2380",p:62990,d:"Флагманский смартфон с ярким экраном и камерой, которая хорошо снимает даже вечером.",s:[["Экран","6,7″ OLED, 120 Гц"],["Память","12 / 256 ГБ"],["Камера","50 + 12 + 10 Мп"],["Батарея","5000 мАч"]]},
+ {n:"Lumo S5 Lite",slug:"lumo-s5-lite",c:"Телефоны",t:"phone",a:"#FF9A6B",b:"#B3340F",p:34990,d:"Простой и надёжный смартфон на каждый день. Заряда хватает на два дня обычного использования.",s:[["Экран","6,4″ AMOLED, 90 Гц"],["Память","8 / 128 ГБ"],["Камера","48 + 8 Мп"],["Батарея","5200 мАч"]]},
+ {n:"Tab 11",slug:"tab-11",c:"Планшеты",t:"tab",a:"#43CBF0",b:"#0A5E80",p:27990,d:"Планшет для чтения, видео и учёбы. В комплекте чехол и зарядное устройство.",s:[["Экран","11″ IPS, 2K"],["Память","6 / 128 ГБ"],["Звук","4 динамика"],["Работа","до 14 часов"]]},
+ {n:"Arc Book 14",slug:"arc-book-14",c:"Ноутбуки",t:"laptop",a:"#A9B2C6",b:"#3A4050",p:79990,d:"Ноутбук для работы и учёбы: быстрый, тихий и с удобной клавиатурой.",s:[["Экран","14″ IPS, Full HD"],["Память","16 ГБ / SSD 512 ГБ"],["Вес","1,4 кг"],["Работа","до 12 часов"]]},
+ {n:"Arc Book Air",slug:"arc-book-air",c:"Ноутбуки",t:"laptop",a:"#63E0AE",b:"#14664A",p:99990,d:"Тонкий и лёгкий ноутбук в металлическом корпусе. Помещается в любую сумку.",s:[["Экран","13,6″ IPS, 2.5K"],["Память","16 ГБ / SSD 1 ТБ"],["Вес","1,1 кг"],["Работа","до 18 часов"]]},
+ {n:"Pulse Pro",slug:"pulse-pro",c:"Наушники",t:"head",a:"#B488FF",b:"#4B1FA8",p:12990,d:"Полноразмерные наушники с активным шумоподавлением. Мягкие амбушюры не устают за долгим прослушиванием.",s:[["Тип","Закрытые, Bluetooth 5.3"],["Шумоподавление","Активное"],["Работа","до 40 часов"],["Зарядка","USB-C"]]},
+ {n:"Pulse Buds",slug:"pulse-buds",c:"Наушники",t:"buds",a:"#FFD04D",b:"#B07A00",p:5490,d:"Компактные беспроводные вкладыши в зарядном кейсе. Подходят для спорта и поездок.",s:[["Тип","Вкладыши, Bluetooth 5.3"],["Защита","IPX4"],["Работа","6 ч + 24 ч в кейсе"],["Микрофоны","2"]]},
+ {n:"Tick Watch 2",slug:"tick-watch-2",c:"Часы",t:"watch",a:"#FF7BA0",b:"#9E1E48",p:14990,d:"Умные часы для ежедневной активности: считают шаги, пульс и сон, показывают уведомления с телефона.",s:[["Экран","1,4″ AMOLED"],["Датчики","Пульс, GPS, сон"],["Защита","5 ATM"],["Работа","до 10 дней"]]},
+ {n:"iPhone 17",brand:"Apple",slug:"iphone-17",c:"Телефоны",t:"phone2",a:"#CDBFF4",b:"#7F6BC4",p:109990,d:"Самый доступный флагман линейки: плавный экран с адаптивной частотой, две камеры по 48 Мп и фронтальная камера на 18 Мп.",s:[["Экран","6,3″ Super Retina XDR"],["Чип","A19, 8 ГБ ОЗУ"],["Камера","48 + 48 Мп"],["Батарея","3692 мАч"]]},
+ {n:"iPhone Air",brand:"Apple",slug:"iphone-air",c:"Телефоны",t:"phone1",a:"#F1EEE4",b:"#BDB49A",p:144990,d:"Самый тонкий iPhone в титановом корпусе: толщина всего 5,6 мм, а весит он около 165 г.",s:[["Экран","6,5″ Super Retina XDR"],["Чип","A19 Pro, 12 ГБ ОЗУ"],["Камера","48 Мп основная"],["Толщина","5,6 мм"]]},
+ {n:"iPhone 17 Pro",brand:"Apple",slug:"iphone-17-pro",c:"Телефоны",t:"phone",a:"#FF9A4D",b:"#B34E10",p:164990,d:"Профессиональная камера с тремя модулями по 48 Мп и паровой камерой охлаждения для стабильной скорости.",s:[["Чип","A19 Pro, 12 ГБ ОЗУ"],["Камеры","3 × 48 Мп"],["Зум","оптический 8×"],["Батарея","4252 мАч"]]},
+ {n:"Camon 50 Pro",brand:"Tecno",slug:"tecno-camon-50-pro",c:"Телефоны",t:"phone2",a:"#E8C36A",b:"#8A5A12",p:24990,d:"Камерофон из линейки Camon 50: ИИ-функции для съёмки и ёмкая батарея, которой хватает на весь день.",s:[["Чип","MediaTek Helio G200"],["Камера","50 Мп"],["Батарея","6150 мАч"]]},
+ {n:"Pova 7 Ultra",brand:"Tecno",slug:"tecno-pova-7-ultra",c:"Телефоны",t:"phone",a:"#6BE0C8",b:"#0E5E55",p:25899,d:"Старшая модель серии Pova: ставка на производительность, игры и долгую автономность.",s:[["Серия","Pova 7"],["Акцент","Игры и автономность"],["Класс","Старшая модель серии"]]},
+ {n:"Spark 50",brand:"Tecno",slug:"tecno-spark-50",c:"Телефоны",t:"phone1",a:"#8FB4FF",b:"#2A4FA8",p:11990,d:"Недорогой смартфон на каждый день из бюджетной серии Spark.",s:[["Серия","Spark 50"],["Класс","Бюджетный"],["Цена","около 12 000 ₽"]]},
+ {n:"realme 15 Pro",brand:"Realme",slug:"realme-15-pro",c:"Телефоны",t:"phone",a:"#7BE0A0",b:"#17613A",p:28990,d:"Яркий плоский экран, три камеры по 50 Мп и батарея на 7000 мАч: надёжный выбор на каждый день.",s:[["Экран","6,8″ AMOLED, 144 Гц"],["Чип","Snapdragon 7 Gen 4"],["Камера","3 × 50 Мп"],["Батарея","7000 мАч, 80 Вт"]]},
+ {n:"realme 16 Pro",brand:"Realme",slug:"realme-16-pro",c:"Телефоны",t:"phone2",a:"#E9E6F2",b:"#8C86A8",p:34990,d:"Новое поколение серии Pro: 200-мегапиксельная основная камера со стабилизацией и экран на 144 Гц.",s:[["Экран","6,78″ AMOLED, 144 Гц"],["Чип","Dimensity 7300 Max"],["Камера","200 + 8 Мп"],["Батарея","7000 мАч"]]},
+ {n:"realme GT 8 Pro",brand:"Realme",slug:"realme-gt-8-pro",c:"Телефоны",t:"phone",a:"#5FA8FF",b:"#1B3F8C",p:99990,d:"Флагман realme: заметно мощнее и дороже моделей серий 15 и 16.",s:[["Серия","GT, флагман"],["Размер","161,8 × 76,9 × 8,2 мм"],["Вес","214 г"]]}
+];
+var uid=0;
+function art(t,a,b){
+ var k='g'+(uid++),I='url(#'+k,
+ s='<svg viewBox="0 0 160 160" aria-hidden="true"><defs>'+
+ '<linearGradient id="'+k+'b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient>'+
+ '<linearGradient id="'+k+'w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+b+'"/><stop offset=".65" stop-color="'+a+'"/><stop offset="1" stop-color="#fff"/></linearGradient>'+
+ '<linearGradient id="'+k+'m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f7fa"/><stop offset="1" stop-color="#868c9d"/></linearGradient>'+
+ '<radialGradient id="'+k+'s"><stop offset="0" stop-color="#000" stop-opacity=".4"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>'+
+ '<radialGradient id="'+k+'l" cx=".4" cy=".35"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="#05060a"/></radialGradient>'+
+ '<clipPath id="'+k+'c"><rect x="50" y="12" width="60" height="132" rx="14"/></clipPath></defs>',
+ B='fill="'+I+'b)"',W='fill="'+I+'w)"',M='fill="'+I+'m)"',
+ sh=function(x,y,r){return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+r+'" ry="7" fill="'+I+'s)"/>'},
+ lens=function(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="7.2" fill="#15161d" stroke="#8a90a2" stroke-width="1.2"/><circle cx="'+x+'" cy="'+y+'" r="4.6" fill="'+I+'l)"/><circle cx="'+(x-1.6)+'" cy="'+(y-1.6)+'" r="1.1" fill="#fff" opacity=".75"/>'},
+ bud=function(x){return '<rect x="'+(x-3)+'" y="56" width="7" height="36" rx="3.5" '+M+'/><ellipse cx="'+x+'" cy="54" rx="12" ry="13" '+M+'/><circle cx="'+(x-3.5)+'" cy="49" r="3" fill="#fff" opacity=".8"/>'};
+ if(t.indexOf('phone')==0)s+=sh(80,149,38)+'<rect x="50" y="12" width="60" height="132" rx="14" '+B+'/><path d="M50 12H110V64L50 124Z" fill="#fff" opacity=".1" clip-path="'+I+'c)"/><rect x="50.5" y="12.5" width="59" height="131" rx="13.5" fill="none" stroke="#fff" stroke-opacity=".35"/><rect x="110" y="46" width="2.5" height="18" rx="1.2" '+B+'/><rect x="56" y="18" width="34" height="38" rx="10" fill="#0b0c11" opacity=".88"/>'+(t=='phone1'?lens(70,35):t=='phone2'?lens(66,29)+lens(66,46):lens(66,29)+lens(66,46)+lens(80,37.5))+'<circle cx="82" cy="24" r="2" fill="#fff6c9"/><circle cx="80" cy="98" r="6" fill="#fff" opacity=".22"/>';
+ if(t=='laptop')s+=sh(80,138,66)+'<rect x="24" y="26" width="112" height="72" rx="7" fill="#0b0c10"/><rect x="24.5" y="26.5" width="111" height="71" rx="6.5" fill="none" stroke="#fff" stroke-opacity=".25"/><rect x="28" y="31" width="104" height="62" rx="3" '+W+'/><path d="M28 78C54 62 88 92 132 66V93H28Z" fill="#fff" opacity=".14"/><rect x="28" y="31" width="104" height="5" rx="2" fill="#000" opacity=".25"/><circle cx="33" cy="33.5" r="1.2" fill="#fff"/><rect x="56" y="46" width="48" height="30" rx="4" fill="#fff" opacity=".86"/><rect x="60" y="51" width="22" height="3" rx="1.5" fill="'+b+'" opacity=".6"/><rect x="60" y="58" width="38" height="2.5" rx="1.2" fill="#000" opacity=".15"/><rect x="60" y="64" width="30" height="2.5" rx="1.2" fill="#000" opacity=".15"/><path d="M28 31H92L52 93H28Z" fill="#fff" opacity=".07"/><circle cx="80" cy="28.5" r="1.1" fill="#3a3d49"/><path d="M10 100H150L145 110Q144 113 141 113H19Q16 113 15 110Z" '+B+'/><rect x="64" y="100" width="32" height="4" rx="2" fill="#000" opacity=".28"/><rect x="24" y="98" width="112" height="2.5" fill="#000" opacity=".35"/>';
+ if(t=='tab')s+=sh(80,150,48)+'<rect x="34" y="14" width="92" height="132" rx="12" fill="#0b0c10" stroke="'+I+'b)" stroke-width="2.5"/><rect x="39" y="19" width="82" height="122" rx="8" '+W+'/><circle cx="80" cy="64" r="22" fill="#fff" opacity=".2"/><rect x="52" y="100" width="56" height="5" rx="2.5" fill="#fff" opacity=".6"/><rect x="60" y="111" width="40" height="4" rx="2" fill="#fff" opacity=".35"/><path d="M39 19H100L39 100Z" fill="#fff" opacity=".08"/><circle cx="80" cy="16.5" r="1.2" fill="#3a3d49"/>';
+ if(t=='head')s+=sh(80,146,52)+'<path d="M32 96V74A48 48 0 0 1 128 74V96" fill="none" stroke="'+I+'b)" stroke-width="9" stroke-linecap="round"/><path d="M38 74A42 42 0 0 1 122 74" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/><rect x="18" y="78" width="30" height="58" rx="15" '+B+'/><rect x="44" y="86" width="9" height="42" rx="4.5" fill="#14151b"/><rect x="24" y="84" width="6" height="34" rx="3" fill="#fff" opacity=".25"/><circle cx="33" cy="107" r="5" fill="#fff" opacity=".18"/><rect x="112" y="78" width="30" height="58" rx="15" '+B+'/><rect x="107" y="86" width="9" height="42" rx="4.5" fill="#14151b"/><rect x="130" y="84" width="6" height="34" rx="3" fill="#fff" opacity=".25"/><circle cx="127" cy="107" r="5" fill="#fff" opacity=".18"/>';
+ if(t=='buds')s+=sh(80,146,54)+bud(58)+bud(102)+'<rect x="34" y="78" width="92" height="62" rx="28" '+B+'/><path d="M34 104H126" stroke="#000" stroke-opacity=".28" stroke-width="1.5"/><rect x="42" y="82" width="76" height="6" rx="3" fill="#fff" opacity=".24"/><circle cx="80" cy="122" r="2.8" fill="#9dffb5"/>';
+ if(t=='watch')s+=sh(80,152,34)+'<rect x="58" y="6" width="44" height="44" rx="9" '+B+'/><rect x="58" y="110" width="44" height="44" rx="9" '+B+'/><circle cx="80" cy="124" r="1.6" fill="#000" opacity=".35"/><circle cx="80" cy="132" r="1.6" fill="#000" opacity=".35"/><circle cx="80" cy="140" r="1.6" fill="#000" opacity=".35"/><rect x="38" y="36" width="84" height="88" rx="26" '+M+'/><rect x="45" y="43" width="70" height="74" rx="20" fill="#05060a"/><circle cx="80" cy="80" r="25" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="5"/><circle cx="80" cy="80" r="25" fill="none" stroke="'+a+'" stroke-width="5" stroke-linecap="round" stroke-dasharray="110 160" transform="rotate(-90 80 80)"/><text x="80" y="85" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Unbounded,sans-serif">09:41</text><rect x="122" y="64" width="5" height="16" rx="2.5" '+M+'/><path d="M45 43H90L45 95Z" fill="#fff" opacity=".07"/>';
+ return s+'</svg>';
+}
+/* Фото кладите в папку images рядом с сайтом: images/<slug>.jpg. Если файла нет, показывается нарисованный товар. */
+function photo(it){return '<img src="images/'+it.slug+'.jpg" alt="'+it.n+'" loading="lazy" data-i="'+items.indexOf(it)+'">'}
+document.addEventListener('error',function(e){var im=e.target;if(im.tagName!=='IMG'||im.dataset.i==null)return;var it=items[im.dataset.i];im.parentNode.innerHTML=art(it.t,it.a,it.b)},true);
+function fmt(n){return n.toLocaleString('ru-RU')+' ₽'}
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches,fine=window.matchMedia('(hover: hover)').matches;
+var cat="Все",cart={},grid=document.getElementById('grid'),chips=document.getElementById('chips'),body=document.getElementById('cartbody'),ct=document.getElementById('count');
+try{cart=JSON.parse(localStorage.getItem('kontur-cart'))||{}}catch(e){cart={}}
+function save(){try{localStorage.setItem('kontur-cart',JSON.stringify(cart))}catch(e){}}
+function totals(){var c=0,s=0;Object.keys(cart).forEach(function(k){c+=cart[k];s+=cart[k]*items[k].p});return{c:c,s:s}}
+function pop(){ct.textContent=totals().c;ct.classList.remove('pop');void ct.offsetWidth;ct.classList.add('pop')}
+/* marquee */
+var mt=['Гарантия 12 месяцев','Доставка за день','Рассрочка без переплат','Обмен в течение 14 дней','Поддержка 7 дней в неделю'],mh='';
+for(var r=0;r<4;r++)mt.forEach(function(x){mh+=x+'<em>✦</em>'});
+document.getElementById('marq').innerHTML=mh;
+/* hero showcase */
+var feat=[0,4,5,7],hi=0,timer,dots=document.getElementById('dots');
+dots.innerHTML=feat.map(function(f,i){return '<button aria-label="'+items[f].n+'" data-n="'+i+'"></button>'}).join('');
+function setHero(n){
+ hi=n;var it=items[feat[n]];
+ document.getElementById('stage').style.setProperty('--glow',it.a);
+ document.getElementById('slot').innerHTML='<div class="art">'+art(it.t,it.a,it.b)+'</div>';
+ document.getElementById('hname').textContent=it.n;document.getElementById('hprice').textContent=fmt(it.p);
+ dots.querySelectorAll('button').forEach(function(d,i){d.setAttribute('aria-current',i==n)});
+}
+function play(){clearInterval(timer);if(!reduce)timer=setInterval(function(){setHero((hi+1)%feat.length)},4500)}
+dots.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;setHero(+b.dataset.n);play()});
+document.getElementById('stage').addEventListener('pointerenter',function(){clearInterval(timer)});
+document.getElementById('stage').addEventListener('pointerleave',play);
+document.getElementById('hadd').addEventListener('click',function(){add(feat[hi],this)});
+/* catalog */
+chips.innerHTML=cats.map(function(c){return '<button aria-pressed="'+(c==cat)+'">'+c+'</button>'}).join('');
+function render(){
+ grid.innerHTML=items.map(function(it,i){
+  if(cat!="Все"&&it.c!=cat&&it.brand!=cat)return '';
+  return '<article class="card reveal"><div class="pic" style="--c:'+it.a+'">'+photo(it)+'</div><small>'+(it.brand?it.brand+' · ':'')+it.c+'</small><h3>'+it.n+'</h3><p>'+it.d+'</p><ul class="specs">'+it.s.map(function(x){return '<li><span>'+x[0]+'</span>'+x[1]+'</li>'}).join('')+'</ul><div class="row"><span class="price">'+fmt(it.p)+'</span><button class="add" data-i="'+i+'" aria-label="В корзину: '+it.n+'">В корзину</button></div></article>';
+ }).join('');
+}
+/* reveal + counters */
+function countUp(el){var n=+el.dataset.n,sf=el.dataset.s||'',t0=null;function st(t){if(!t0)t0=t;var p=Math.min((t-t0)/1500,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(n*e).toLocaleString('ru-RU')+sf;if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st)}
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;io.unobserve(el);var k=[].indexOf.call(el.parentNode.children,el)%4;
+ setTimeout(function(){el.classList.add('in');if(el.classList.contains('stat'))countUp(el.querySelector('b'));setTimeout(function(){el.classList.remove('reveal','in')},900)},k*90)})},{threshold:.12}):null;
+function reveal(){document.querySelectorAll('.reveal').forEach(function(c){if(io)io.observe(c);else{c.classList.remove('reveal');var b=c.querySelector&&c.querySelector('b[data-n]');if(b)countUp(b)}})}
+document.querySelectorAll('.fact').forEach(function(f){f.classList.add('reveal')});
+new MutationObserver(reveal).observe(grid,{childList:true});
+/* cart */
+var tt;function toast(m){document.getElementById('ttext').textContent=m;var t=document.getElementById('toast');t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2800)}
+function fly(from,it){
+ if(reduce||!from.animate)return;
+ var f=from.getBoundingClientRect(),to=ct.getBoundingClientRect(),d=document.createElement('div');
+ d.className='fly';d.innerHTML=art(it.t,it.a,it.b);d.style.left=(f.left+f.width/2-32)+'px';d.style.top=(f.top+f.height/2-32)+'px';document.body.appendChild(d);
+ var dx=to.left+to.width/2-(f.left+f.width/2),dy=to.top+to.height/2-(f.top+f.height/2);
+ d.animate([{transform:'translate(0,0) scale(1) rotate(0)',opacity:1},{transform:'translate('+dx*.5+'px,'+(dy*.5-60)+'px) scale(.7) rotate(120deg)',opacity:1,offset:.5},{transform:'translate('+dx+'px,'+dy+'px) scale(.1) rotate(300deg)',opacity:.2}],{duration:750,easing:'ease-in-out'}).onfinish=function(){d.remove()};
+}
+function add(i,btn){
+ cart[i]=(cart[i]||0)+1;save();fly(btn,items[i]);
+ setTimeout(function(){pop();toast(items[i].n+' в корзине')},reduce?0:600);
+ var o=btn.textContent;btn.textContent='Добавлено ✓';btn.classList.add('done');setTimeout(function(){btn.textContent=o;btn.classList.remove('done')},1300);
+}
+function renderCart(){
+ var t=totals();ct.textContent=t.c;
+ if(!t.c){body.innerHTML='<div class="empty"><h3>Пока пусто</h3><p>Добавьте что-нибудь из каталога.</p><a class="btn" href="#catalog">Перейти в каталог</a></div>';return}
+ var rows=Object.keys(cart).map(function(k,n){var it=items[k];
+  return '<div class="line" style="animation-delay:'+n*70+'ms"><div class="thumb">'+art(it.t,it.a,it.b)+'</div><div><h3>'+it.n+'</h3><div class="each">'+fmt(it.p)+' за штуку</div><div class="qty"><button data-a="minus" data-i="'+k+'" aria-label="Меньше">−</button><span>'+cart[k]+'</span><button data-a="plus" data-i="'+k+'" aria-label="Больше">+</button><button class="rm" data-a="rm" data-i="'+k+'">Удалить</button></div></div><div class="sub">'+fmt(cart[k]*it.p)+'</div></div>'}).join('');
+ body.innerHTML='<div class="cartgrid"><div class="lines">'+rows+'</div><div class="sum"><div class="total"><span>Итого</span><span>'+fmt(t.s)+'</span></div><label for="nm">Имя</label><input id="nm" autocomplete="name"><label for="ph">Телефон</label><input id="ph" type="tel" autocomplete="tel" placeholder="+7"><label for="cm">Адрес или комментарий</label><input id="cm" autocomplete="street-address" placeholder="Куда доставить, удобное время"><button class="btn" data-a="order">Оформить заказ</button><div class="note" id="note" role="status"></div></div></div>';
+}
+chips.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cat=b.textContent;chips.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});render()});
+grid.addEventListener('click',function(e){var b=e.target.closest('.add');if(b)add(+b.dataset.i,b)});
+if(fine){
+ grid.addEventListener('pointermove',function(e){var c=e.target.closest('.card');if(!c)return;var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  c.style.setProperty('--ry',((x-.5)*8).toFixed(2)+'deg');c.style.setProperty('--rx',((.5-y)*8).toFixed(2)+'deg');c.style.setProperty('--mx',(x*100)+'%');c.style.setProperty('--my',(y*100)+'%')});
+ grid.addEventListener('pointerout',function(e){var c=e.target.closest('.card');if(c){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}});
+}
+body.addEventListener('click',function(e){
+ var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a,i=b.dataset.i;
+ if(a==='plus')cart[i]++;
+ if(a==='minus'){cart[i]--;if(cart[i]<1)delete cart[i]}
+ if(a==='rm')delete cart[i];
+ if(a==='order'){
+  var n=document.getElementById('nm').value.trim(),p=document.getElementById('ph').value.trim(),note=document.getElementById('note');
+  if(!n||!p){note.textContent='Укажите имя и телефон, чтобы мы могли связаться.';return}
+  finishOrder(n,p,document.getElementById('cm').value.trim());return;
+ }
+ save();renderCart();pop();
+});
+/* ЗАКАЗЫ: впишите свои контакты. tg: имя в Telegram без @ (например "ivan_shop"); wa: номер без плюса и пробелов (например "79991234567"); email: почта. Пустые поля не показываются. */
+var SHOP={tg:"Deecck",wa:"996550190314",email:"melnikdana446@gmail.com"};
+function esc(s){return s.replace(/[<>&"]/g,'')}
+function orderText(n,p,cm){var t=totals(),L=['Новый заказ с сайта','Имя: '+n,'Телефон: '+p];if(cm)L.push('Адрес/комментарий: '+cm);L.push('','Товары:');var i=0;Object.keys(cart).forEach(function(k){i++;L.push(i+'. '+items[k].n+' × '+cart[k]+' = '+fmt(cart[k]*items[k].p))});L.push('','Итого: '+fmt(t.s));return L.join('\n')}
+function finishOrder(n,p,cm){
+ var txt=orderText(n,p,cm),enc=encodeURIComponent(txt),b='';
+ if(SHOP.tg)b+='<a class="btn" href="https://t.me/'+SHOP.tg+'?text='+enc+'" target="_blank" rel="noopener">Отправить в Telegram</a>';
+ if(SHOP.wa)b+='<a class="btn" href="https://wa.me/'+SHOP.wa+'?text='+enc+'" target="_blank" rel="noopener">Отправить в WhatsApp</a>';
+ if(SHOP.email)b+='<a class="btn" href="mailto:'+SHOP.email+'?subject='+encodeURIComponent('Заказ с сайта')+'&body='+enc+'">Отправить по почте</a>';
+ var warn=b?'':'<p class="note">Каналы для заказов не настроены (демо). Скопируйте текст и отправьте его продавцу.</p>';
+ body.innerHTML='<div class="empty"><h3>Заказ готов, '+esc(n)+'!</h3><p>Отправьте заказ продавцу одной кнопкой. Он свяжется с вами, подтвердит наличие, оплату и доставку.</p>'+warn+'<div class="btns" style="justify-content:center">'+b+'<button class="btn ghost" id="cp">Скопировать текст заказа</button></div><pre style="text-align:left;white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:24px auto 0;max-width:520px;font:400 14px/1.5 var(--bd)">'+esc(txt)+'</pre></div>';
+ document.getElementById('cp').onclick=function(){var el=this;if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){el.textContent='Скопировано ✓'},function(){el.textContent='Выделите текст ниже'});else el.textContent='Выделите текст ниже'};
+ cart={};save();pop();
+}
+/* routing */
+function route(){
+ var h=location.hash,isCart=h==='#cart';
+ document.getElementById('shop').hidden=isCart;document.getElementById('shop2').hidden=isCart;document.querySelector('.marq').hidden=isCart;document.getElementById('cartview').hidden=!isCart;
+ if(isCart){renderCart();window.scrollTo(0,0)}
+ else if(h.length>1){var el=document.getElementById(h.slice(1));if(el)el.scrollIntoView()}
+}
+window.addEventListener('hashchange',route);
+/* header + progress */
+var hd=document.getElementById('hd'),bar=document.getElementById('bar');
+function onScroll(){var y=window.scrollY,m=document.documentElement.scrollHeight-window.innerHeight;hd.classList.toggle('s',y>10);bar.style.transform='scaleX('+(m>0?y/m:0)+')'}
+window.addEventListener('scroll',onScroll,{passive:true});
+render();reveal();setHero(0);play();route();pop();onScroll();
+</script>
+</body>
+</html>
